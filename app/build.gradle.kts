@@ -10,7 +10,7 @@ android {
     defaultConfig {
         applicationId = "com.sadaquekhan.pandatalk"
         minSdk = 30
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 3
         versionName = "2.1"
     }

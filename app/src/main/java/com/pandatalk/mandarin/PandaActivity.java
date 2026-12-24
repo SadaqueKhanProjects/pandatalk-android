@@ -184,7 +184,10 @@ public final class PandaActivity extends Activity {
     }
 
     @Override
-    @SuppressWarnings("deprecation") // Back dispatch on API 30–32.
+    // Only API 30–32 dispatch Back this way. Newer devices register the platform
+    // OnBackInvokedDispatcher callback in onCreate, including gesture navigation.
+    @SuppressLint("GestureBackNavigation")
+    @SuppressWarnings("deprecation")
     public void onBackPressed() {
         handleBack();
     }
