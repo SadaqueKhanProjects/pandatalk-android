@@ -1,0 +1,137 @@
+/* Course controls share the original warm orange palette and local scene art. */
+.courseBanner{height:165px;margin-bottom:16px}
+.courseBanner::before{background:linear-gradient(90deg,#111827df,#182334ab 44%,#18233415 95%)}
+.courseBanner .meter{width:min(100%,340px);background:#ffffff52;margin-top:17px;height:5px}
+.courseBanner .meter b{background:#ffa77a}
+.courseBanner h2{line-height:1.16}
+.route{padding:23px 25px;border-color:#e6e4e2}
+.routeTop,.routeBottom,.bandProgress,.lex>div,.extension strong{display:flex;align-items:center;gap:10px}
+.routeTop,.routeBottom{justify-content:space-between}
+.routeTop h3{margin:0}
+.routeTop:first-child{margin-bottom:12px}
+.levelRail,.skillGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.levelRail{margin-bottom:20px;background:#f6f5f3;padding:5px;border-radius:13px}
+.levelRail button{font-size:15px;color:#575961;border-radius:9px;min-height:39px}
+.levelRail button.activeBand{background:#fff;color:#be3b16;box-shadow:0 1px 6px #2d21121c;font-weight:750}
+.topicPick select{padding:9px 10px;min-height:38px;max-width:100%;font:inherit;font-size:14px;color:#41464d;border:1px solid #dedddd;border-radius:10px;background:#fff}
+.skillGrid{margin-top:12px}
+.skillGrid button{flex-direction:column;min-height:65px;gap:5px;font-size:13px;border:1px solid var(--line);color:#555f6c;border-radius:12px}
+.skillGrid button.activeTrack{background:#fff3ed;border-color:#ff9f7c;color:#ba3c13}
+.levelRail button:hover,.skillGrid button:hover{color:#b83714}
+.guideNote{font-size:14px;color:#555f6c;margin:14px 0 18px}
+.routeBottom{border-top:1px solid #eeeae5;padding-top:19px}
+.routeBottom span{font-size:13px;color:#666970;text-align:right}
+.routeBottom .primary{min-width:195px}
+button.resumeCourse{justify-content:center;font-size:14px;width:100%;border-radius:13px;margin:0 0 14px;background:#eaf7f0;color:#166545;padding:12px}
+.inlineLink{display:inline;color:#ac3716;font-size:inherit;text-decoration:underline;text-underline-offset:2px;min-height:0}
+#content.active.isCourse .courseHero{position:relative;container-type:normal;min-height:216px;height:auto;padding:18px 24px;gap:10px}
+.courseHero .photo{width:100%;height:100%;inset:0;transform:none;aspect-ratio:auto;background-size:100% 400%}
+.courseHero::before{background:linear-gradient(90deg,#121824dc,#11172692 66%,#1118275e)}
+.courseHero .speech{width:100%;max-width:90%;overflow-wrap:anywhere}
+.courseHero .speech .zh{font-size:31px}
+.courseHero .speech .py{font-size:19px}
+.courseHero.long .speech .zh{font-size:25px}
+.courseHero.long .speech .py{font-size:17px}
+.courseHero .cue{display:block;font-size:22px;line-height:1.4;font-weight:600}
+.courseHero .speakBadge{font-size:13px;color:#ffe1d5}
+.isCourse .lessonTask{margin:18px 0 13px}
+.isCourse .chooseRow{font-size:16px;line-height:1.4;min-width:0}
+.isCourse .chooseRow strong{font-weight:550;overflow-wrap:anywhere}
+.isCourse .row{min-height:62px}
+.isCourse .chip{max-width:100%;overflow-wrap:anywhere}
+.isCourse .feedback{min-height:0}
+.correctMeaning{margin:10px 0 6px;color:#242d33;font-size:17px;line-height:1.4}
+.answerWas{overflow-wrap:anywhere;margin-bottom:7px}
+.extension{margin:18px 0;padding:15px 18px;border-radius:13px;background:#f6f5f3}
+.extension strong{font-size:14px;color:#4a4f55;gap:6px}
+.extension p{margin-top:4px;font-size:14px;color:#535a61}
+.lex>div{border-bottom:1px solid var(--line);padding:11px 0;justify-content:space-between}
+.lex>div>span:last-child{max-width:60%;font-size:14px;overflow-wrap:anywhere;text-align:right}
+.lex .bilingual{min-width:0;overflow-wrap:anywhere}
+.lex .zh{font-size:18px}
+.dictation textarea{display:block;border-radius:12px;width:100%;border:1px solid #d3d7dc;padding:14px;font:inherit;font-size:18px;color:var(--ink);background:#fff;resize:vertical;min-height:80px}
+.dictation textarea:focus{outline:2px solid #ff976f}
+.bandProgress{width:100%;gap:16px;padding:11px 0;font-size:14px;border-bottom:1px solid #eee}
+.bandProgress b{min-width:66px;text-align:left}
+.bandProgress .meter{flex:1}
+.bandProgress span{color:#636670;min-width:90px;text-align:right}
+.listRow .item{min-width:0;overflow-wrap:anywhere}
+.listRow .item .desc{flex-shrink:0}
+.foot .link{min-width:55px}
+@media(max-width:1030px){
+  .skillGrid button{font-size:12px}
+  .skillGrid{gap:5px}
+}
+@media(max-width:859px){
+  nav button{font-size:11px}
+  #sidebar nav{gap:2px}
+  .courseBanner{height:146px;margin-bottom:12px}
+  .courseBanner .meter{margin-top:12px}
+  .courseBanner::before{background:linear-gradient(90deg,#141a27cf,#1316258f 68%,#1a182234)}
+  .route{padding:16px}
+  .routeTop h3{font-size:16px}
+  .routeTop:first-child{margin-bottom:9px}
+  .levelRail{margin-bottom:13px;gap:1px;padding:4px}
+  .levelRail button{min-height:36px;font-size:14px}
+  .topicPick{max-width:65%}
+  .topicPick select{font-size:13px;padding:8px 5px}
+  .skillGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+  .skillGrid button{flex-direction:row;font-size:12.5px;min-height:43px}
+  .skillGrid button:first-child{grid-column:1/-1}
+  .guideNote{margin:12px 0;font-size:13px}
+  .routeBottom{padding-top:12px}
+  .routeBottom span{font-size:12px}
+  .routeBottom .primary{min-width:0;white-space:nowrap;padding:11px 14px;font-size:14px}
+  .courseBanner h2{font-size:23px}
+  #content.active.isCourse .courseHero{min-height:188px;padding:12px 16px;gap:5px}
+  .courseHero .speech{max-width:100%}
+  .courseHero .speech .zh{font-size:25px}
+  .courseHero.long .speech .zh{font-size:20px}
+  .courseHero .speech .py,.courseHero.long .speech .py{font-size:15px;line-height:1.36}
+  .courseHero .cue{font-size:18px}
+  .courseHero .photo{width:max(100%,560px);height:100%;left:55%;transform:translateX(-55%)}
+  .courseHero::before{background:linear-gradient(100deg,#131725d9,#12172586)}
+  .isCourse .lessonTask{margin:14px 0 10px}
+  .isCourse .chooseRow,.correctMeaning{font-size:15px}
+  .lessonNext,.lessonNext .flex,.lecture .flex{flex-wrap:wrap}
+  .lessonNext .flex{max-width:100%}
+  .lessonNext button.primary{white-space:nowrap}
+  .listRow .item{gap:3px;flex-direction:column;align-items:flex-start}
+  .listRow .item .desc{display:block}
+  .extension{padding:12px 14px}
+  .bandProgress{gap:8px;font-size:13px}
+  .history{flex-wrap:wrap}
+}
+@media(max-width:380px){
+  .skillGrid button{font-size:12px;gap:4px}
+  .skillGrid button .i{width:14px}
+  .courseBanner h2{font-size:21px}
+  .courseBanner p{font-size:12px}
+  .route{padding:13px}
+  nav button{font-size:10px}
+}
+@media(max-width:345px){
+  .skillGrid button:not(:first-child) .i{display:none}
+  .routeBottom .primary{font-size:13px;padding:9px 10px}
+  .courseHero .sceneinfo{font-size:12px}
+  .topname h1{font-size:17px}
+}
+@media(orientation:landscape) and (max-height:530px){
+  #content.active.isCourse{display:block}
+  #content.active.isCourse .courseHero{min-height:140px}
+  #sidebar nav button{min-height:35px;gap:1px;font-size:10px}
+  #sidebar nav button svg{height:17px}
+  #sidebar nav{margin:0;gap:0}
+}
+/* Keep the bookmark inside the prompt on very narrow phones. */
+.hero.courseHero .bookmark{margin-right:0}
+.courseHero .sceneinfo{min-width:0;overflow-wrap:anywhere}
+.freeReply{margin:16px 0;line-height:1.45}
+.freeReply h2{font-size:20px}
+.freeReply p{margin:7px 0;color:#4d5662}
+.freeReply details{background:#f6f5f3;border-radius:10px;padding:11px 14px;margin:12px 0}
+.freeReply summary{font-weight:600;cursor:pointer;font-size:14px}
+.freeReply .bilingual{margin-top:12px}
+.freeControls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.freeReply small{display:block;line-height:1.5}
+.freeReply .exampleLine{border-left:3px solid #ff965e;padding-left:13px}

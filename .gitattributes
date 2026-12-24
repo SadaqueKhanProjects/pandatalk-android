@@ -1,0 +1,8 @@
+* text=auto
+*.mp3 binary
+*.webp binary
+*.png binary
+*.jar binary
+*.bat text eol=crlf
+gradlew text eol=lf
+app/src/main/assets/lessons.js linguist-generated=true
