@@ -56,8 +56,8 @@ const safeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>
 const term=i=>({zh:lexicon[i][0],py:lexicon[i][1],en:lexicon[i][2]});
 const number=n=>n.toLocaleString('en-GB');
 function lessonInit(){
-  p.course=Object.assign({lv:2,topic:'all',mode:'auto'},p.course);
-  if(!levelGroups[p.course.lv])p.course.lv=2;
+  p.course=Object.assign({lv:1,topic:'all',mode:'auto',view:'practice'},p.course);
+  if(!levelGroups[p.course.lv])p.course.lv=1;
   if(!topicGroups[p.course.lv+p.course.topic])p.course.topic='all';
   if(!Object.hasOwn(tracks,p.course.mode))p.course.mode='auto';
   // Rehydrate only course records. Keep v1 cards, goal, XP, stamps and bookmarks intact.
@@ -83,7 +83,7 @@ function lessonScore(t,s,ok){
   s.last=t.skill;
   // A correct answer in a different skill must not hide a previous mistake.
   if(s.failed){s.box=0;s.due=Date.now()+600000;s.release=p.n+4}
-  if(page==='course'&&p.course.queue){
+  if(run?.kind==='course'&&p.course.queue){
     const remaining=p.course.queue.filter(([id])=>id!==t.q.id);
     p.course.queue=remaining.length?remaining:null;
   }
@@ -122,7 +122,7 @@ function startCourse(resume=false){
   const items=c.queue.map(([id,skill])=>({q:bank[id],skill})).filter(v=>v.q);
   if(!items.length){c.queue=null;save();return draw()}
   save();
-  begin(bandName(items[0].q.lv)+' · '+(resume?'Resume':tracks[c.mode]),items);
+  begin(bandName(items[0].q.lv)+' · '+(resume?'Resume':tracks[c.mode]),items,'course');
 }
 function chooseAlternatives(q){
   // Match topic and level first. Exclude homophones and identical English meanings.
@@ -209,14 +209,20 @@ function coursePage(){
     <div class="panel route">
       <div class="routeTop"><h3>Level</h3><small>Choose any band</small></div>
       <div class="levelRail">${bands.slice(1).map((v,i)=>btn('band:'+(i+1),v,c.lv===i+1?'activeBand':'','HSK '+v,'aria-pressed="'+(c.lv===i+1)+'"')).join('')}</div>
-      <div class="routeTop"><h3>Practice</h3><label class="topicPick"><select id="courseTopic" aria-label="Topic">
+      <div class="routeTabs">${tabs({practice:'Practice',check:'Level check'},c.view,'route')}</div>
+      ${c.view==='check'?checkPanel(c.lv):practicePanel()}
+    </div>
+    <p class="fine">HSK bands are approximate. Scores are for practice and do not predict an exam result. ${btn('credits','Course credits','inlineLink')}</p>`;
+
+  function practicePanel(){
+    return `<div class="routeTop"><h3>Topic</h3><label class="topicPick"><select id="courseTopic" aria-label="Topic">
       <option value="all">All topics (${number(group.length)})</option>${opts.map(([k,[name]])=>`<option value="${k}" ${c.topic===k?'selected':''}>${name} (${topicGroups[c.lv+k].length})</option>`).join('')}</select></label></div>
       <div class="skillGrid">${Object.entries(tracks).map(([key,title],i)=>btn('track:'+key,icon(['feed','hsk','listen','choose','build','keyboard','mic'][i],17)+title,c.mode===key?'activeTrack':'','','aria-pressed="'+(c.mode===key)+'"')).join('')}</div>
       <p class="guideNote">${help[c.mode]}</p>
       <div class="routeBottom">${btn('startCourse','Start '+Math.min(10,pool.length)+' '+(pool.length===1?'question':'questions')+icon('next',17),'primary')}
       <span>${available?number(available)+' unseen':'All seen · keep practising'}${waiting?' · '+number(waiting)+' due':''}</span></div>
-    </div>
-    <p class="fine">Levels are approximate. When you can handle this band without hints, try the next one. Speak uses self-assessment. ${btn('credits','Course credits','inlineLink')}</p>`;
+    `;
+  }
 }
 function lessonPrompt(t){
   const q=t.q,show=t.done||t.reveal;
@@ -276,7 +282,7 @@ function lessonFeedback(t){
 }
 function lessonActivity(t){
   const prompt={read:'What does this mean?',listen:'Which meaning did you hear?',gap:'Which word did you hear in the gap?',build:'Build the sentence in Mandarin.',write:'Write what you hear.',speak:t.reveal?'How close was your reply?':'How would you say it?'};
-  return `${run?`<div class="runline"><span>${tracks[t.skill]}</span>${meter(run.index+(t.done?1:0),run.list.length)} <b>${run.index+1} / ${run.list.length}</b></div>`:''}
+  return `${run?`<div class="runline"><span>${run.kind==='check'?'Check · ':''}${tracks[t.skill]}</span>${meter(run.index+(t.done?1:0),run.list.length)} <b>${run.index+1} / ${run.list.length}</b></div>`:''}
    ${lessonPrompt(t)}
    ${t.done?lessonFeedback(t):`<div class="task lessonTask"><div><span class="overline">${tracks[t.skill]}${t.hinted?' · Assisted':''}</span><h2>${prompt[t.skill]}</h2></div></div>${lessonBody(t)}`}
    ${page==='feed'?'<div class="foot">'+(stack.length?btn('prev',icon('back',16)+'Back','link'):'')+(t.done?'':btn('skip','Skip '+icon('next',16),'link'))+'</div>':''}`;

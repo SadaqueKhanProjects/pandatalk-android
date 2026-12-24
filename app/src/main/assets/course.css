@@ -135,3 +135,37 @@ button.resumeCourse{justify-content:center;font-size:14px;width:100%;border-radi
 .freeControls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
 .freeReply small{display:block;line-height:1.5}
 .freeReply .exampleLine{border-left:3px solid #ff965e;padding-left:13px}
+
+/* Level checks and personal results */
+.routeTabs .tabs{display:flex;width:100%;margin-bottom:16px}
+.routeTabs button{flex:1;min-height:38px;font-size:14px}
+.routeTabs .on{color:#b33915}
+.checkPanel{display:grid;gap:14px}
+.checkTitle,.lastCheck,.checkTotal,.checkActions,.checkOverview span{display:flex;align-items:center;gap:8px}
+.checkTitle .i{color:var(--accent)}
+.checkTitle h3{margin:0}
+.checkTitle h2{font-size:19px}
+.checkPanel p,.checkPanel small{font-size:14px;line-height:1.45;color:#545c67}
+.checkPanel small{font-size:12px}
+.checkOverview{display:grid;grid-template-columns:repeat(2,1fr);gap:15px 10px;background:#faf8f6;border-radius:12px;padding:16px;font-size:14px}
+.checkOverview .i{color:#b8431d}
+.lastCheck,.checkTotal{justify-content:space-between;flex-wrap:wrap}
+.lastCheck{padding-top:14px;border-top:1px solid var(--line)}
+.lastCheck span,.checkTotal span{font-size:13px;color:#545c67}
+.checkTotal strong{font-size:36px;line-height:1}
+.checkTotal strong small{font-size:18px}
+.checkScores{display:grid;gap:10px}
+.skillScore{display:grid;align-items:center;grid-template-columns:84px 1fr auto;gap:12px;font-size:14px}
+.skillScore .meter{height:8px}
+.skillScore.fullScore .meter b{background:var(--green)}
+.skillScore b{font-size:13px}
+.checkPanel .focusButton{color:#166547;background:#eaf7f0}
+.checkPanel .primary{min-height:46px}
+.checkActions{flex-wrap:wrap}
+.checkActions button{flex:1 0 auto}
+.checkPanel .checkPerfect{color:var(--green)}
+@media(max-width:380px){
+  .checkOverview{padding:12px;gap:12px 6px;font-size:12px}
+  .checkOverview span{gap:5px}
+  .checkActions button{padding:10px;font-size:13px}
+}

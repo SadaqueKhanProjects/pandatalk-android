@@ -30,7 +30,7 @@ function save(){
 function boot(data){
   if(p)return;
   p=Object.assign({xp:0,n:0,days:{},cards:{},saved:[],recent:[],skipped:{},affinity:{},last:null,
-    py:true,goal:5,level:0,mode:'choose',auto:false,effects:true,quiz:[],feedCount:0},data);
+    py:true,goal:5,level:0,mode:'choose',auto:false,effects:true,quiz:[],checks:{},feedCount:0},data);
   lessonInit();quizLevel=p.level; filterLevel=p.level;
   if(p.lastScreen==='course'){page='course';draw();return}
   let q=bank[p.last]; if(!q||!inLevel(q))q=nextFeed();
@@ -103,6 +103,7 @@ function advance(skip=false){
   run.index++;
   if(run.index>=run.list.length){
     if((page==='hsk'||page==='course')&&run.name!=='Try again'){
+      if(run.kind==='check')rememberCheck();
       p.quiz.unshift({ok:run.hits,n:run.list.length,name:run.name,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'})});
       p.quiz=p.quiz.slice(0,30);save();
     }
@@ -120,9 +121,9 @@ function go(dest){
     }else openCard(nextFeed());
   }else draw();
 }
-function begin(name,items){
+function begin(name,items,kind='standard'){
   if(!items.length){notify('No cards in this selection.');return}
-  run={name,list:items,index:0,hits:0,xp:0,wrong:[],finished:false};
+  run={name,kind,list:items,index:0,hits:0,xp:0,wrong:[],finished:false};
   openCard(items[0].q,items[0].listen,page==='review');
 }
 function study(name,list){begin(name,list.map(q=>({q,listen:false,skill:isLesson(q)?pickSkill(q):undefined})))}
@@ -405,11 +406,13 @@ function progress(){
    ${p.quiz.length?'<h3>HSK practice</h3>'+resultsTable():''}`;
 }
 function summary(){
+  if(run.kind==='check')return checkResults();
+  const drill=run.kind==='focus';
   const chat=page==='chat';
   const courseRun=page==='course';
   return `<div class="end panel">${panda}<h2>${chat?'Conversation complete':run.name+' complete'}</h2>
     <p>${run.hits} of ${run.list.length} correct · +${run.xp} XP</p>
-    <div class="flex">${run.wrong.length?btn('retry','Retry missed ('+run.wrong.length+')','primary'):courseRun?btn('startCourse','Next round '+icon('next',17),'primary'):btn('nav:feed','Back to feed '+icon('next',17),'primary')}
+    <div class="flex">${run.wrong.length?btn('retry','Retry missed ('+run.wrong.length+')','primary'):drill?'':courseRun?btn('startCourse','Next round '+icon('next',17),'primary'):btn('nav:feed','Back to feed '+icon('next',17),'primary')}
     ${btn('exit',chat?'More conversations':courseRun?'Course home':page==='hsk'?'More practice':'Back to list','soft')}</div></div>
     ${courseRun?freeReply():''}
     ${chat?'<h3>Your conversation</h3>'+run.list.map(({q})=>`<div class="panel transcript">${[q,q.reply].map((s,i)=>`<div>${ico((i?'reply:':'listen:')+q.id,'volume','Play line','soft')}${parts(s)}<span class="desc">${s.en}</span></div>`).join('')}</div>`).join(''):run.wrong.length?'<h3>To revisit</h3>'+cardList(run.wrong,false):''}`;
@@ -455,6 +458,9 @@ function act(action){
   const [op,arg]=action.split(':'),t=turn,q=t?.q,i=+arg;
   if(op==='nav'){collectionLimit=50;if($('#modal').open)$('#modal').close();return go(arg)}
   if(op==='band'||op==='visitBand'){p.course.lv=i;p.course.topic='all';save();return op==='band'?draw():go('course')}
+  if(op==='route'){p.course.view=arg;save();return draw()}
+  if(op==='checkLevel')return startCheck();
+  if(op==='focus'&&checkedSkills.includes(arg))return startCheck(arg);
   if(op==='track'){p.course.mode=arg;save();return draw()}
   if(op==='startCourse'||op==='resumeCourse')return startCourse(op==='resumeCourse');
   if(op==='credits')return credits();
@@ -478,8 +484,8 @@ function act(action){
   if(op==='study')return study(page==='saved'?'Saved':'Review',page==='saved'?p.saved.map(id=>bank[id]).filter(Boolean):due().slice(0,20));
   if(op==='retry'){
     const items=run.list.filter(item=>run.wrong.includes(item.q));
-    if(page==='course'){p.course.queue=items.map(({q,skill})=>[q.id,skill]);save()}
-    return begin('Try again',items);
+    if(run.kind==='course'){p.course.queue=items.map(({q,skill})=>[q.id,skill]);save()}
+    return begin('Try again',items,run.kind==='check'?'focus':run.kind);
   }
   if(op==='place'){
     const group=scenes.filter(s=>s.art===i);
