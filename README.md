@@ -1,10 +1,36 @@
 # PandaTalk for Android
 
-Learn Mandarin offline with short lessons, listening practice and spoken responses.
-This project continues PandaTalk Offline 2.0 from the Android package supplied by its owner.
+Learn Mandarin without a connection, account or extra downloads. PandaTalk includes
+9,926 graded sentences, 25 three-turn conversations, 300 beginner words, 48 reading
+cards and 10,589 synthetic voice clips. This Android project continues PandaTalk
+Offline 2.0 using its bundled course and a rebuilt Android host.
 
-Work starts from `main`. Use a branch such as `feature/01-offline-course` for each
-numbered work item, focused Conventional Commits and a tested pull request back to `main`.
+<p>
+  <img src="docs/screens/conversation.png" width="30%" alt="Order coffee in a Mandarin conversation">
+  <img src="docs/screens/level-check.png" width="30%" alt="Start an HSK 1 level check">
+  <img src="docs/screens/results.png" width="30%" alt="Sample check result with a listening practice recommendation">
+</p>
+
+## Start studying
+
+1. Open **Course** and choose HSK 1, 2, 3, 4, 5, 6 or the combined 7–9 band.
+   Start with **Guided** for reading, listening, word gaps, word order, dictation
+   and speaking. Switch off pinyin when you want to read characters unaided.
+2. Use **Scenes** to practise a conversation. Try **Speak** before revealing the
+   model reply. Compare recordings, then give a different answer in your own words.
+3. Use **Review** for due cards. A miss in one skill stays scheduled when you
+   answer the same sentence correctly in another skill.
+4. For a quick assessment, select **Course → Level check**. Finish all ten
+   questions and tap **See results**. Each of the five scored skills has two
+   questions. Using a hint counts as a miss. In dictation you can type characters
+   or pinyin, with tone marks or numbers. Omitted tones are not scored.
+5. Retry mistakes or take the five-card drill for a weaker skill. These leave your
+   check score and unfinished guided round intact. Record a response to the speaking
+   challenge separately. Tap **XP** to see your progress and recent results.
+
+The course bands are approximate. The advanced material shares one band.
+These short checks are practice aids and do not certify readiness or cover
+every task in an official HSK exam. Synthetic audio and translations may contain errors.
 
 ## Build on Android
 
@@ -37,3 +63,10 @@ signed with another key.
   when you change cards or leave the app. Speaking is self-assessed.
 - The app ID is `com.sadaquekhan.pandatalk`. You can keep the original
   `com.pandatalk.offline` installation. Its private progress stays separate.
+
+## Contributing
+
+Start each work item on the latest `main` using a branch such as
+`feature/03-hsk-level-checks`. Use focused Conventional Commits. Run the content tests,
+Android build, lint and APK check, then review the diff and open a pull request to
+`main`. Check its status before merging. Keep signing keys and generated builds local.
