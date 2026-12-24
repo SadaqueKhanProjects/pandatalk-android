@@ -14,3 +14,8 @@ keystore.properties
 .env
 node_modules/
 test-results/
+
+# Private Android signing material
+*.p12
+*.pem
+*.key
