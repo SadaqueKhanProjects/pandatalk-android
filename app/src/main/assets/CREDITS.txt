@@ -1,0 +1,11 @@
+PandaTalk Offline 2.1
+The new study collection is adapted from hsk-sentences-audio by no7z and contributors, including CC-CEDICT. The derived dataset and its audio are available under CC BY-SA 4.0. Changes include deduplication, selection, compression, reformatting, gloss edits and audio transcoding. The exercises and progress logic are local to PandaTalk.
+https://github.com/no7z/hsk-sentences-audio
+https://www.mdbg.net/chinese/dictionary?page=cc-cedict
+https://creativecommons.org/licenses/by-sa/4.0/
+See ATTRIBUTION.md and DATA-LICENSE.txt for upstream acknowledgements. Authored levels are approximate learning bands. The final band combines 7 to 9.
+
+The new synthetic audio was produced by the dataset authors with CosyVoice2-0.5B by FunAudioLLM and contributors (Apache-2.0). The 663 retained beginner clips were generated with Kokoro-82M v1.0 by hexgrad, voice zf_xiaobei (Apache-2.0). No speech model is distributed. Normal and slow playback use the same local recording.
+https://github.com/FunAudioLLM/CosyVoice
+https://huggingface.co/hexgrad/Kokoro-82M
+https://www.apache.org/licenses/LICENSE-2.0
