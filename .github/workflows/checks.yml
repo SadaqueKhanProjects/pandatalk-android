@@ -1,0 +1,66 @@
+name: PandaTalk checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore: [README.md, 'docs/**']
+  push:
+    branches: [main]
+    paths-ignore: [README.md, 'docs/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Offline course and Android
+    # Standard hosted runners are free for public repositories only.
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Check offline permissions
+        run: python3 tests/check_manifest.py
+
+      - name: Test lessons, audio and progress
+        run: |
+          if [[ -f package.json ]]; then
+            npm ci --ignore-scripts --no-audit --no-fund
+            npm run check
+          else
+            node --test --test-concurrency=2 tests/*.test.mjs
+          fi
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: github.event_name == 'workflow_dispatch' || hashFiles('tests/android/OfflineStateTest.java') != ''
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Test progress recovery and walking sessions
+        if: hashFiles('tests/android/OfflineStateTest.java') != ''
+        run: |
+          javac -Xlint:all -Werror -d "$RUNNER_TEMP/classes" \
+            app/src/main/java/com/pandatalk/mandarin/{ProgressStore,WalkSequence}.java \
+            tests/android/OfflineStateTest.java
+          java -cp "$RUNNER_TEMP/classes" com.pandatalk.mandarin.OfflineStateTest
+
+      - name: Lint Android and verify the debug APK
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          ./gradlew --no-daemon --max-workers=2 lintDebug assembleDebug
+          python3 tests/verify_apk.py app/build/outputs/apk/debug/app-debug.apk "$ANDROID_HOME/build-tools/36.0.0"
