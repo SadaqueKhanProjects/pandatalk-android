@@ -70,3 +70,19 @@ Start each work item on the latest `main` using a branch such as
 `feature/03-hsk-level-checks`. Use focused Conventional Commits. Run the content tests,
 Android build, lint and APK check, then review the diff and open a pull request to
 `main`. Check its status before merging. Keep signing keys and generated builds local.
+
+### GitHub Actions
+
+[PandaTalk checks](.github/workflows/checks.yml) runs on pull requests into
+`main` and pushes to `main`. Changes limited to this README and `docs/` skip
+the checks. One standard Ubuntu runner tests the course, local audio inventory,
+progress and offline manifest settings. Revisions with the npm tooling also
+run `npm run check`. Java storage and walking tests run when present.
+
+For Android lint and an APK check, select **Actions → PandaTalk checks →
+Run workflow**. This also builds a debug APK and verifies its signature,
+permissions and bundled files. The runner discards the APK when it finishes.
+
+The job runs only in public repositories and cancels superseded runs of the
+same event on the same ref. It has read-only repository access and uses no
+paid runners, saved caches, uploaded artifacts or release credentials.
